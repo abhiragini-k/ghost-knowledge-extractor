@@ -1,0 +1,9 @@
+fastapi
+pydantic
+pydantic-ai
+cascadeflow
+hindsight-client
+python-dotenv
+aiosqlite
+uvicorn
+httpx

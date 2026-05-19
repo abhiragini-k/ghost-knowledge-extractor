@@ -1,0 +1,270 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Dusk Purple palette */
+  --background: #0E0B1A;
+  --foreground: #EDE7F6;
+  --surface: #1A1530;
+  --surface-elevated: #221A3D;
+  --card: #1A1530;
+  --card-foreground: #EDE7F6;
+  --popover: #1A1530;
+  --popover-foreground: #EDE7F6;
+  --primary: #C77DFF;
+  --primary-foreground: #0E0B1A;
+  --secondary: #48CAE4;
+  --secondary-foreground: #0E0B1A;
+  --muted: #1A1530;
+  --muted-foreground: #8B7FB8;
+  --accent: #C77DFF;
+  --accent-foreground: #0E0B1A;
+  --destructive: #FF4D6D;
+  --destructive-foreground: #EDE7F6;
+  --success: #39D98A;
+  --warning: #FFB020;
+  --border: #2D2550;
+  --input: #2D2550;
+  --ring: #C77DFF;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(199, 125, 255, 0.08), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(72, 202, 228, 0.06), transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: rgba(199, 125, 255, 0.35);
+    color: #EDE7F6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: #2D2550;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #3a2e6b; }
+}
+
+/* ============ Utilities ============ */
+@utility font-mono {
+  font-family: var(--font-mono);
+}
+
+@utility text-gradient {
+  background: linear-gradient(110deg, #C77DFF 0%, #48CAE4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-primary {
+  background: linear-gradient(110deg, #C77DFF 0%, #48CAE4 100%);
+}
+
+@utility surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 0 1px rgba(199, 125, 255, 0.4), 0 0 32px -4px rgba(199, 125, 255, 0.45);
+}
+
+@utility ring-focus {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(199, 125, 255, 0.9),
+    0 0 28px rgba(199, 125, 255, 0.35);
+}
+
+/* ============ Keyframes ============ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57, 217, 138, 0.6); }
+  50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(57, 217, 138, 0); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes mesh-drift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-3%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(2%, -2%, 0) scale(1); }
+}
+@keyframes float-particle {
+  0%   { transform: translateY(0) translateX(0); opacity: 0.0; }
+  20%  { opacity: 0.8; }
+  100% { transform: translateY(-120vh) translateX(40px); opacity: 0; }
+}
+@keyframes slide-indicator {
+  from { transform: translateX(var(--from, 0)); }
+  to { transform: translateX(var(--to, 0)); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ Animation utilities ============ */
+.animate-fade-up { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.5s ease-out both; }
+.animate-scale-in { animation: scale-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-dot { animation: pulse-dot 2s infinite; }
+.animate-pulse-soft { animation: pulse-soft 2.2s ease-in-out infinite; }
+.animate-mesh { animation: mesh-drift 20s ease-in-out infinite alternate; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+
+.stagger > * { opacity: 0; animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.stagger > *:nth-child(3) { animation-delay: 0.25s; }
+.stagger > *:nth-child(4) { animation-delay: 0.35s; }
+.stagger > *:nth-child(5) { animation-delay: 0.45s; }
+.stagger > *:nth-child(6) { animation-delay: 0.55s; }
+.stagger > *:nth-child(7) { animation-delay: 0.65s; }
+.stagger > *:nth-child(8) { animation-delay: 0.75s; }
+
+/* Hover lift + glow for cards */
+.card-hover {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(199, 125, 255, 0.5);
+  box-shadow: 0 12px 40px -10px rgba(199, 125, 255, 0.25);
+}
+
+/* Chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(199, 125, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(199, 125, 255, 0.55);
+  background: rgba(199, 125, 255, 0.12);
+  box-shadow: 0 8px 24px -8px rgba(199, 125, 255, 0.4);
+}
+
+/* Cursor follow mesh */
+.cursor-mesh {
+  position: fixed;
+  pointer-events: none;
+  width: 600px; height: 600px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, rgba(199, 125, 255, 0.18), transparent 60%);
+  filter: blur(40px);
+  transform: translate(-50%, -50%);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+.cursor-mesh.secondary {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle at center, rgba(72, 202, 228, 0.14), transparent 60%);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Caret blink */
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--primary);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(199,125,255,0.18) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}

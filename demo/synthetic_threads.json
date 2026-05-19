@@ -1,0 +1,266 @@
+[
+  {
+    "thread_id": "thread_001",
+    "channel_id": "C1",
+    "channel_name": "eng-architecture",
+    "permalink": "https://slack.com/archives/C1/p1",
+    "started_at": "2026-05-17T10:00:00Z",
+    "last_activity_at": "2026-05-17T10:30:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "alice", "text": "SQLite IO limits reached. Migrate to Postgres RDS Aurora or Citus?", "timestamp": "1", "reactions": ["thinking_face"]},
+    "replies": [
+      {"user": "bob", "text": "Aurora is easier, Citus shards. Migration overhead?", "timestamp": "2"},
+      {"user": "charlie", "text": "Decision: RDS Aurora. Rationale: Meets 10x scale without complexity. Revisit Citus at 128TB.", "timestamp": "3", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_002",
+    "channel_id": "C1",
+    "channel_name": "eng-architecture",
+    "permalink": "https://slack.com/archives/C1/p2",
+    "started_at": "2026-05-17T11:00:00Z",
+    "last_activity_at": "2026-05-17T11:15:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "dave", "text": "API spikes. UUID v4 killing B-Tree?", "timestamp": "4"},
+    "replies": [
+      {"user": "eve", "text": "Yes. Decision: Switch to UUID v7. Rationale: Time-ordered keys preserve locality, 30% faster inserts.", "timestamp": "5", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_003",
+    "channel_id": "C1",
+    "channel_name": "eng-security",
+    "permalink": "https://slack.com/archives/C1/p3",
+    "started_at": "2026-05-17T12:00:00Z",
+    "last_activity_at": "2026-05-17T12:05:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "alice", "text": "Seen my coffee mug?", "timestamp": "6"},
+    "replies": [{"user": "bob", "text": "Check breakroom.", "timestamp": "7"}]
+  },
+  {
+    "thread_id": "thread_004",
+    "channel_id": "C2",
+    "channel_name": "product-roadmap",
+    "permalink": "https://slack.com/archives/C2/p4",
+    "started_at": "2026-05-17T13:00:00Z",
+    "last_activity_at": "2026-05-17T13:45:00Z",
+    "participant_count": 4,
+    "parent_message": {"user": "frank", "text": "Deprecate XML export?", "timestamp": "8"},
+    "replies": [
+      {"user": "heidi", "text": "Decision: Move to Lambda. Rationale: Decouple from monolith, keep enterprise support.", "timestamp": "9", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_005",
+    "channel_id": "C1",
+    "channel_name": "eng-infra",
+    "permalink": "https://slack.com/archives/C1/p5",
+    "started_at": "2026-05-18T09:00:00Z",
+    "last_activity_at": "2026-05-18T09:30:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "ian", "text": "Caching layer: Redis or Memcached?", "timestamp": "10"},
+    "replies": [
+      {"user": "jack", "text": "Redis supports sets/hashes which we need for session state.", "timestamp": "11"},
+      {"user": "kate", "text": "Decision: Redis. Rationale: Richer data types and persistence support.", "timestamp": "12", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_006",
+    "channel_id": "C1",
+    "channel_name": "eng-architecture",
+    "permalink": "https://slack.com/archives/C1/p6",
+    "started_at": "2026-05-18T10:00:00Z",
+    "last_activity_at": "2026-05-18T10:45:00Z",
+    "participant_count": 5,
+    "parent_message": {"user": "leo", "text": "Protocol for service-to-service: REST or gRPC?", "timestamp": "13"},
+    "replies": [
+      {"user": "mike", "text": "gRPC with Protobuf for typed contracts.", "timestamp": "14"},
+      {"user": "nina", "text": "Decision: gRPC. Rationale: Reduced payload size and generated client libraries.", "timestamp": "15", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_007",
+    "channel_id": "C3",
+    "channel_name": "marketing",
+    "permalink": "https://slack.com/archives/C3/p7",
+    "started_at": "2026-05-18T11:00:00Z",
+    "last_activity_at": "2026-05-18T11:10:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "oscar", "text": "New logo colors ready.", "timestamp": "16"},
+    "replies": [{"user": "peggy", "text": "Looks great!", "timestamp": "17"}]
+  },
+  {
+    "thread_id": "thread_008",
+    "channel_id": "C1",
+    "channel_name": "eng-data",
+    "permalink": "https://slack.com/archives/C1/p8",
+    "started_at": "2026-05-18T12:00:00Z",
+    "last_activity_at": "2026-05-18T12:30:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "quinn", "text": "NoSQL for audit logs: MongoDB or DynamoDB?", "timestamp": "18"},
+    "replies": [
+      {"user": "russ", "text": "DynamoDB is zero-ops on AWS.", "timestamp": "19"},
+      {"user": "sarah", "text": "Decision: DynamoDB. Rationale: Predictable performance and serverless scaling.", "timestamp": "20", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_009",
+    "channel_id": "C1",
+    "channel_name": "eng-sec",
+    "permalink": "https://slack.com/archives/C1/p9",
+    "started_at": "2026-05-18T13:00:00Z",
+    "last_activity_at": "2026-05-18T13:20:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "tim", "text": "Auth implementation: JWT vs Session-based?", "timestamp": "21"},
+    "replies": [
+      {"user": "uma", "text": "JWT for stateless scalability in microservices.", "timestamp": "22"},
+      {"user": "vic", "text": "Decision: JWT. Rationale: Simplifies cross-service authentication without shared DB.", "timestamp": "23", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_010",
+    "channel_id": "C2",
+    "channel_name": "design",
+    "permalink": "https://slack.com/archives/C2/p10",
+    "started_at": "2026-05-18T14:00:00Z",
+    "last_activity_at": "2026-05-18T14:05:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "will", "text": "Dark mode toggles are buggy.", "timestamp": "24"},
+    "replies": [{"user": "xena", "text": "I'll take a look.", "timestamp": "25"}]
+  },
+  {
+    "thread_id": "thread_011",
+    "channel_id": "C1",
+    "channel_name": "eng-frontend",
+    "permalink": "https://slack.com/archives/C1/p11",
+    "started_at": "2026-05-19T09:00:00Z",
+    "last_activity_at": "2026-05-19T09:40:00Z",
+    "participant_count": 4,
+    "parent_message": {"user": "yara", "text": "State management: Redux or Context API?", "timestamp": "26"},
+    "replies": [
+      {"user": "zack", "text": "Context for simplicity, but Redux for complex state.", "timestamp": "27"},
+      {"user": "alice", "text": "Decision: Context API. Rationale: Most of our state is local; Redux adds unnecessary boilerplate.", "timestamp": "28", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_012",
+    "channel_id": "C1",
+    "channel_name": "eng-infra",
+    "permalink": "https://slack.com/archives/C1/p12",
+    "started_at": "2026-05-19T10:00:00Z",
+    "last_activity_at": "2026-05-19T10:30:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "bob", "text": "IaC choice: Terraform or Pulumi?", "timestamp": "29"},
+    "replies": [
+      {"user": "charlie", "text": "Terraform has better provider ecosystem.", "timestamp": "30"},
+      {"user": "dave", "text": "Decision: Terraform. Rationale: Industry standard with mature state management and team familiarity.", "timestamp": "31", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_013",
+    "channel_id": "C1",
+    "channel_name": "eng-mobile",
+    "permalink": "https://slack.com/archives/C1/p13",
+    "started_at": "2026-05-19T11:00:00Z",
+    "last_activity_at": "2026-05-19T11:20:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "eve", "text": "Mobile framework: React Native or Flutter?", "timestamp": "32"},
+    "replies": [
+      {"user": "frank", "text": "We are a React shop already.", "timestamp": "33"},
+      {"user": "grace", "text": "Decision: React Native. Rationale: Maximize code reuse with our web teams.", "timestamp": "34", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_014",
+    "channel_id": "C1",
+    "channel_name": "eng-ops",
+    "permalink": "https://slack.com/archives/C1/p14",
+    "started_at": "2026-05-19T12:00:00Z",
+    "last_activity_at": "2026-05-19T12:45:00Z",
+    "participant_count": 4,
+    "parent_message": {"user": "heidi", "text": "CI/CD: GitHub Actions or CircleCI?", "timestamp": "35"},
+    "replies": [
+      {"user": "ian", "text": "GitHub Actions is built-in, no extra seats needed.", "timestamp": "36"},
+      {"user": "jack", "text": "Decision: GitHub Actions. Rationale: Lower cost and deeper integration with our repos.", "timestamp": "37", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_015",
+    "channel_id": "C1",
+    "channel_name": "eng-data",
+    "permalink": "https://slack.com/archives/C1/p15",
+    "started_at": "2026-05-19T13:00:00Z",
+    "last_activity_at": "2026-05-19T13:15:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "kate", "text": "Stream processing: Kafka or Kinesis?", "timestamp": "38"},
+    "replies": [
+      {"user": "leo", "text": "Decision: Managed Kafka (MSK). Rationale: Better throughput for our specific workloads and no vendor lock-in compared to Kinesis.", "timestamp": "39", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_016",
+    "channel_id": "C4",
+    "channel_name": "general",
+    "permalink": "https://slack.com/archives/C4/p16",
+    "started_at": "2026-05-19T14:00:00Z",
+    "last_activity_at": "2026-05-19T14:05:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "mike", "text": "Who left the lights on in the lounge?", "timestamp": "40"},
+    "replies": [{"user": "nina", "text": "Wasn't me.", "timestamp": "41"}]
+  },
+  {
+    "thread_id": "thread_017",
+    "channel_id": "C1",
+    "channel_name": "eng-architecture",
+    "permalink": "https://slack.com/archives/C1/p17",
+    "started_at": "2026-05-20T09:00:00Z",
+    "last_activity_at": "2026-05-20T09:30:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "oscar", "text": "API Versioning strategy?", "timestamp": "42"},
+    "replies": [
+      {"user": "peggy", "text": "Header based is cleaner, but URL based is easier to debug.", "timestamp": "43"},
+      {"user": "quinn", "text": "Decision: URL-based versioning (/v1/). Rationale: Simplicity for external developers and better caching behavior.", "timestamp": "44", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_018",
+    "channel_id": "C1",
+    "channel_name": "eng-infra",
+    "permalink": "https://slack.com/archives/C1/p18",
+    "started_at": "2026-05-20T10:00:00Z",
+    "last_activity_at": "2026-05-20T10:45:00Z",
+    "participant_count": 4,
+    "parent_message": {"user": "russ", "text": "Secrets management: AWS Secrets Manager or Vault?", "timestamp": "45"},
+    "replies": [
+      {"user": "sarah", "text": "Vault is powerful but complex to host.", "timestamp": "46"},
+      {"user": "tim", "text": "Decision: AWS Secrets Manager. Rationale: Fully managed, native integration with IAM roles.", "timestamp": "47", "reactions": ["heavy_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_019",
+    "channel_id": "C1",
+    "channel_name": "eng-qa",
+    "permalink": "https://slack.com/archives/C1/p19",
+    "started_at": "2026-05-20T11:00:00Z",
+    "last_activity_at": "2026-05-20T11:15:00Z",
+    "participant_count": 3,
+    "parent_message": {"user": "uma", "text": "E2E testing: Cypress or Playwright?", "timestamp": "48"},
+    "replies": [
+      {"user": "vic", "text": "Playwright has better multi-tab and multi-browser support.", "timestamp": "49"},
+      {"user": "will", "text": "Decision: Playwright. Rationale: Better parallelization and faster execution times.", "timestamp": "50", "reactions": ["white_check_mark"]}
+    ]
+  },
+  {
+    "thread_id": "thread_020",
+    "channel_id": "C1",
+    "channel_name": "eng-perf",
+    "permalink": "https://slack.com/archives/C1/p20",
+    "started_at": "2026-05-20T12:00:00Z",
+    "last_activity_at": "2026-05-20T12:20:00Z",
+    "participant_count": 2,
+    "parent_message": {"user": "xena", "text": "Log aggregation: ELK or Datadog?", "timestamp": "51"},
+    "replies": [
+      {"user": "yara", "text": "Decision: Datadog. Rationale: Higher cost but significantly lower operational overhead for the team.", "timestamp": "52", "reactions": ["heavy_check_mark"]}
+    ]
+  }
+]
